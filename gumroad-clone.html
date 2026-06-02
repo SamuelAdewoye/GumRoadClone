@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Earn your first dollar online with Gumroad</title>
+<link href="https://fonts.googleapis.com/css2?family=Mabry+Pro:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #ff90e8;
+    --black: #000;
+    --white: #fff;
+    --off-white: #fafafa;
+    --border: 2px solid #000;
+    --radius: 8px;
+  }
+
+  body {
+    font-family: 'Mabry Pro', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    border-bottom: var(--border);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo svg { width: 28px; height: 28px; }
+
+  .nav-links { display: flex; align-items: center; gap: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border: var(--border);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    font-family: inherit;
+  }
+
+  .btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 #000; }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+
+  .btn-ghost { background: transparent; }
+  .btn-pink { background: var(--pink); }
+  .btn-black { background: var(--black); color: var(--white); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 32px 60px;
+    border-bottom: var(--border);
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--pink); }
+
+  .hero p {
+    font-size: 18px;
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  .hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .search-bar {
+    display: flex;
+    border: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 11px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    border: none;
+    outline: none;
+    background: var(--white);
+  }
+
+  .search-bar button {
+    padding: 11px 18px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* COINS decorative */
+  .coins {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 52px;
+    font-size: 36px;
+    animation: coinFloat 3s ease-in-out infinite;
+  }
+
+  .coin {
+    width: 56px; height: 56px;
+    background: var(--pink);
+    border: var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 3px 3px 0 #000;
+    animation: coinBob 2.5s ease-in-out infinite;
+  }
+
+  .coin:nth-child(2) { animation-delay: 0.3s; background: #b9ff66; }
+  .coin:nth-child(3) { animation-delay: 0.6s; background: #81d4fa; }
+  .coin:nth-child(4) { animation-delay: 0.9s; background: #ffb347; }
+  .coin:nth-child(5) { animation-delay: 1.2s; background: #ff90e8; }
+
+  @keyframes coinBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* STATS TICKER */
+  .ticker {
+    background: var(--pink);
+    border-top: var(--border);
+    border-bottom: var(--border);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: tickerScroll 20s linear infinite;
+    gap: 0;
+  }
+
+  .ticker-item {
+    font-size: 15px;
+    font-weight: 500;
+    padding: 0 32px;
+    border-right: var(--border);
+  }
+
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* FEATURES */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    border-bottom: var(--border);
+  }
+
+  .feature-card {
+    padding: 48px 40px;
+    border-right: var(--border);
+    transition: background 0.2s;
+  }
+
+  .feature-card:last-child { border-right: none; }
+  .feature-card:hover { background: var(--pink); }
+
+  .feature-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .feature-card p { font-size: 15px; line-height: 1.6; color: #444; }
+
+  /* EARNINGS COUNTER */
+  .earnings-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 48px;
+    text-align: center;
+    border-bottom: var(--border);
+  }
+
+  .earnings-amount {
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+
+  .earnings-section p { font-size: 18px; color: #aaa; }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    border-bottom: var(--border);
+  }
+
+  .testimonial {
+    padding: 40px;
+    border-right: var(--border);
+    border-bottom: var(--border);
+  }
+
+  .testimonial:nth-child(even) { background: #f5f5f5; }
+
+  .testimonial blockquote {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+    color: #222;
+  }
+
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: var(--border);
+    background: var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .avatar.green { background: #b9ff66; }
+  .avatar.blue { background: #81d4fa; }
+  .avatar.yellow { background: #ffb347; }
+
+  .testimonial-name { font-weight: 700; font-size: 15px; }
+  .testimonial-role { font-size: 13px; color: #777; }
+
+  /* TAGS SCROLL */
+  .tags-section {
+    padding: 60px 0;
+    border-bottom: var(--border);
+    overflow: hidden;
+  }
+
+  .tags-section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 32px;
+  }
+
+  .tags-row {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+    margin-bottom: 16px;
+  }
+
+  .tags-row-1 { animation: scrollLeft 25s linear infinite; }
+  .tags-row-2 { animation: scrollRight 30s linear infinite; }
+
+  @keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: var(--border);
+    border-radius: 100px;
+    background: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+
+  .tag:hover { background: var(--pink); }
+  .tag span { font-size: 16px; }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 100px 48px;
+    text-align: center;
+    background: var(--pink);
+    border-bottom: var(--border);
+  }
+
+  .cta-section h2 {
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  .cta-section p { font-size: 18px; margin-bottom: 40px; color: #222; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 80px 48px;
+    border-bottom: var(--border);
+  }
+
+  .how-section h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .step {
+    padding: 40px 32px;
+    border-right: var(--border);
+    position: relative;
+  }
+
+  .step:last-child { border-right: none; }
+
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .step h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .step p { font-size: 14px; line-height: 1.6; color: #555; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 60px 48px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .footer-brand p { font-size: 14px; color: #888; line-height: 1.6; }
+
+  .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 16px; }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { font-size: 14px; color: #ccc; transition: color 0.15s; }
+  .footer-col a:hover { color: var(--pink); }
+
+  .footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #666;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 60px 20px 48px; }
+    .hero h1 { letter-spacing: -2px; }
+    .features { grid-template-columns: 1fr; }
+    .feature-card { border-right: none; border-bottom: var(--border); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .how-section, .cta-section, .earnings-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="#FF90E8"/>
+      <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20H20V8Z" fill="#000"/>
+    </svg>
+    Gumroad
+  </div>
+  <div class="nav-links">
+    <a href="#" class="btn btn-ghost">Log in</a>
+    <a href="#" class="btn btn-pink">Start selling</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Go from<br/><span>0 to $1</span></h1>
+  <p>Anyone can earn their first dollar online. Just start with what you know, see what sticks, and get paid. It's that easy.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn btn-black" style="font-size:16px;padding:12px 28px;">Start selling</a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search marketplace" />
+      <button>→</button>
+    </div>
+  </div>
+  <div class="coins">
+    <div class="coin">💰</div>
+    <div class="coin">✦</div>
+    <div class="coin">💸</div>
+    <div class="coin">⭐</div>
+    <div class="coin">🪙</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">🎉 $1,985,595 earned last week</span>
+    <span class="ticker-item">🚀 Sell anything digital</span>
+    <span class="ticker-item">💳 Get paid every Friday</span>
+    <span class="ticker-item">🌍 Sell in any currency</span>
+    <span class="ticker-item">📦 No inventory needed</span>
+    <span class="ticker-item">✨ Free to start</span>
+    <span class="ticker-item">🎉 $1,985,595 earned last week</span>
+    <span class="ticker-item">🚀 Sell anything digital</span>
+    <span class="ticker-item">💳 Get paid every Friday</span>
+    <span class="ticker-item">🌍 Sell in any currency</span>
+    <span class="ticker-item">📦 No inventory needed</span>
+    <span class="ticker-item">✨ Free to start</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-card">
+    <span class="feature-icon">🎸</span>
+    <h3>Sell anything</h3>
+    <p>Video lessons. Monthly subscriptions. Whatever! Gumroad was created to help you experiment with all kinds of ideas and formats.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🗺️</span>
+    <h3>Make your own road</h3>
+    <p>Whether you need more balance, flexibility, or just a different gig, we make it easy to chart a new path.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🌐</span>
+    <h3>Sell to anyone</h3>
+    <p>Let your customers pay in their own currency. Choose between one-time, recurring, or fixed-length payments in your currency of choice.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🏪</span>
+    <h3>Sell anywhere</h3>
+    <p>Create and customize your storefront with our all-in-one platform or seamlessly connect your Gumroad account to thousands of apps.</p>
+  </div>
+</section>
+
+<!-- EARNINGS -->
+<section class="earnings-section">
+  <div class="earnings-amount">$1,985,595</div>
+  <p>The amount of income earned by Gumroad digital entrepreneurs last week.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <h2>You don't have to be an expert.<br/>You just have to start.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Start Small</h4>
+      <p>Take what you know and package it. An ebook, a template, a course — whatever feels natural.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Learn Quickly</h4>
+      <p>See what resonates with your audience. Iterate fast and refine your offer based on real feedback.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Get Better Together</h4>
+      <p>Join a global community of creators. Share, collaborate, and grow alongside people just like you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Get Paid</h4>
+      <p>Money lands directly in your bank account every Friday. Simple, reliable, no surprises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonial">
+    <blockquote>"I launched MaxPacks as an experimental side gig; but within 2 years those Procreate brushes were earning more than my 6-figure salary in CG. Leaving in favor of Gumroad enabled me to explore other aspects of my art and finally prioritize my personal life."</blockquote>
+    <div class="testimonial-author">
+      <div class="avatar">M</div>
+      <div>
+        <div class="testimonial-name">Max Ulichney</div>
+        <div class="testimonial-role">Sells Procreate brush packs</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial">
+    <blockquote>"Last year, I started selling informational products on Gumroad and since then have made $10k+ per month building products that I love. For years, I had a goal to develop passive income streams — Gumroad made it a reality."</blockquote>
+    <div class="testimonial-author">
+      <div class="avatar green">S</div>
+      <div>
+        <div class="testimonial-name">Steph Smith</div>
+        <div class="testimonial-role">Sells content tutorials</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial">
+    <blockquote>"Originally, I took pre-orders for my Trend Reports and received exactly $0. So I changed tactics. I made half free, half paid. Today, 99% of Trends.VC revenue is recurring in the form of annual and quarterly subscriptions."</blockquote>
+    <div class="testimonial-author">
+      <div class="avatar blue">T</div>
+      <div>
+        <div class="testimonial-name">trendsvc</div>
+        <div class="testimonial-role">Sells business insights</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial">
+    <blockquote>"I love Gumroad because it can't be any simpler. I upload a file, set a price, and I can start selling on the internet. The money I make lands directly in my bank account every Friday."</blockquote>
+    <div class="testimonial-author">
+      <div class="avatar yellow">D</div>
+      <div>
+        <div class="testimonial-name">Daniel Vassallo</div>
+        <div class="testimonial-role">Sells business expertise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGS -->
+<section class="tags-section">
+  <h2>Unlimited possibilities</h2>
+  <div class="tags-row tags-row-1">
+    <div class="tag"><span>🎨</span> Procreate brushes</div>
+    <div class="tag"><span>📚</span> eBooks</div>
+    <div class="tag"><span>🎵</span> Sample packs</div>
+    <div class="tag"><span>🎮</span> Game assets</div>
+    <div class="tag"><span>🎬</span> LUTs & presets</div>
+    <div class="tag"><span>💡</span> Notion templates</div>
+    <div class="tag"><span>🧘</span> Meditation audio</div>
+    <div class="tag"><span>🖋️</span> Fonts</div>
+    <div class="tag"><span>📐</span> Mockups</div>
+    <div class="tag"><span>🎯</span> Courses</div>
+    <!-- duplicate for seamless loop -->
+    <div class="tag"><span>🎨</span> Procreate brushes</div>
+    <div class="tag"><span>📚</span> eBooks</div>
+    <div class="tag"><span>🎵</span> Sample packs</div>
+    <div class="tag"><span>🎮</span> Game assets</div>
+    <div class="tag"><span>🎬</span> LUTs & presets</div>
+    <div class="tag"><span>💡</span> Notion templates</div>
+    <div class="tag"><span>🧘</span> Meditation audio</div>
+    <div class="tag"><span>🖋️</span> Fonts</div>
+    <div class="tag"><span>📐</span> Mockups</div>
+    <div class="tag"><span>🎯</span> Courses</div>
+  </div>
+  <div class="tags-row tags-row-2">
+    <div class="tag"><span>🎸</span> Music tutorials</div>
+    <div class="tag"><span>💪</span> Workout programs</div>
+    <div class="tag"><span>📸</span> Photography presets</div>
+    <div class="tag"><span>✍️</span> Writing templates</div>
+    <div class="tag"><span>🧠</span> Business tools</div>
+    <div class="tag"><span>🌌</span> 3D models</div>
+    <div class="tag"><span>📊</span> Spreadsheets</div>
+    <div class="tag"><span>🎭</span> Comics & manga</div>
+    <div class="tag"><span>🔢</span> Code snippets</div>
+    <div class="tag"><span>🌿</span> Yoga programs</div>
+    <!-- duplicate -->
+    <div class="tag"><span>🎸</span> Music tutorials</div>
+    <div class="tag"><span>💪</span> Workout programs</div>
+    <div class="tag"><span>📸</span> Photography presets</div>
+    <div class="tag"><span>✍️</span> Writing templates</div>
+    <div class="tag"><span>🧠</span> Business tools</div>
+    <div class="tag"><span>🌌</span> 3D models</div>
+    <div class="tag"><span>📊</span> Spreadsheets</div>
+    <div class="tag"><span>🎭</span> Comics & manga</div>
+    <div class="tag"><span>🔢</span> Code snippets</div>
+    <div class="tag"><span>🌿</span> Yoga programs</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Start selling<br/>what you know.</h2>
+  <p>No tech skills needed. No business degree required. Just you and your ideas.</p>
+  <a href="#" class="btn btn-black" style="font-size:17px;padding:14px 36px;">Start selling for free</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Gumroad</h3>
+      <p>We exist to help creators earn their first dollar online — and their millionth. Join millions of creators selling what they know.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Discover</a></li>
+        <li><a href="#">University</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Manifesto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Gumroad, Inc.</span>
+    <span>Made with ♥ for creators everywhere</span>
+  </div>
+</footer>
+
+</body>
+</html>
